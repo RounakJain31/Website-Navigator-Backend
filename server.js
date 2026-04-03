@@ -10,7 +10,7 @@ app.use(cors());
 
 const PORT = 5000;
 
-// Multer Storage Setup
+// Multer Storage Setup Code
 const storage = multer.diskStorage({
   destination: function (req, file, cb) {
     cb(null, "uploads/");
@@ -22,7 +22,7 @@ const storage = multer.diskStorage({
 
 const upload = multer({ storage });
 
-// Upload Route
+// Upload Route Code
 app.post("/upload", upload.single("file"), (req, res) => {
   try {
     const filePath = req.file.path;
@@ -49,7 +49,7 @@ app.post("/upload", upload.single("file"), (req, res) => {
   }
 });
 
-// Start server
+// Start server Code
 app.listen(PORT, () =>
   console.log(`Server running on http://localhost:${PORT}`)
 );
